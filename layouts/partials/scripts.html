@@ -76,10 +76,8 @@ window.markmap = {
 
 {{ $jsArray := slice $jsBs $jsBase $jsAnchor $jsSearch $jsPlantuml $jsMarkmap $jsDrawio -}}
 
-{{ if $needmermaid -}}
-{{ $jsArray = $jsArray | append $jsMermaid -}}
-<script src="/local/cdn.jsdelivr.net/npm/mermaid@9.3.0/dist/mermaid.min.js" integrity="sha512-ku2nmBrzAXY5YwohzTqLYH1/lvyMrpTVxgQKrvTabd/b/uesqltLORdmpVapYv6QhZVCLUX6wkvFaKOAY4xpUA==" crossorigin="anonymous"></script>
-{{ end -}}
+{{- /* Mermaid 统一由 layouts/partials/hooks/head-end.html 加载 11.12.2 并初始化，
+       这里不再加载 9.3.0 和 docsy 自带的 js/mermaid.js，避免两个版本重复渲染。 */ -}}
 
 {{ $js := $jsArray | resources.Concat "js/main.js" -}}
 {{ if hugo.IsProduction -}}
